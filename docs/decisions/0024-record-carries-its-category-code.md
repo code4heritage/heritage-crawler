@@ -18,7 +18,7 @@ category = CATEGORIES_BY_CODE[str(record["ledger_id"])]
 
 取得対象の 4 分類 (101 / 102 / 103 / 401) では台帳ID と分類コードが同値なので、
 これで正しく戻せていた。**全 19 分類ではそうならない** (2026-08-23 実測。
-[#74](https://github.com/shinyaoguri/heritage-crawler/issues/74))。
+[#74](https://github.com/code4heritage/heritage-crawler/issues/74))。
 
 | 台帳ID | 同居する分類 |
 |---|---|

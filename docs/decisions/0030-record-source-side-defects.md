@@ -12,7 +12,7 @@
 ## 文脈
 
 `901/00000024` (佐渡島の金山) の詳細ページが、1 か月にわたって HTTP 500 を返し続けた
-([Issue #107](https://github.com/shinyaoguri/heritage-crawler/issues/107))。
+([Issue #107](https://github.com/code4heritage/heritage-crawler/issues/107))。
 全 19 分類で、ここだけが全国件数と一致しなかった (指定件数 21 に対して取得 20)。
 
 **原因は相手側だった** (2026-09-23 実測)。

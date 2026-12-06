@@ -46,7 +46,7 @@ push する。**
   "accessed_date": "2026-08-12",
   "changed": false,
   "records": 1854,
-  "run_url": "https://github.com/shinyaoguri/heritage-crawler/actions/runs/123456"
+  "run_url": "https://github.com/code4heritage/heritage-crawler/actions/runs/123456"
 }
 ```
 

@@ -126,7 +126,7 @@ def test_行が動いた週は変わったと記す(cache_dir: Path, tmp_path: P
 def test_実行のURLは渡したときだけ載る(cache_dir: Path, tmp_path: Path) -> None:
     """手元での組み立てには実行の URL が無い。空文字を残すと「あるはずのものが空」に読める。"""
     ledger, detail = caches(cache_dir)
-    url = "https://github.com/shinyaoguri/heritage-crawler/actions/runs/1"
+    url = "https://github.com/code4heritage/heritage-crawler/actions/runs/1"
 
     local = tmp_path / "local"
     build_dataset(

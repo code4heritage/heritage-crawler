@@ -69,7 +69,7 @@ gzip なら約 9 KB で済む (キャッシュを gzip で保存したときの�
   あり、実装上の工夫だけでは届かない範囲 (発射時刻の修正だけなら 5.7 時間)。
   弾かれるリスクが上がるため、既存の**連続失敗での打ち切り**が効いていることを
   確認しながら回す。WAF に弾かれたら間隔を戻す
-- 月次の差分更新 ([#10](https://github.com/shinyaoguri/heritage-crawler/issues/10))
+- 月次の差分更新 ([#10](https://github.com/code4heritage/heritage-crawler/issues/10))
   では取得件数が少ないため、レートの上限は所要時間にほとんど影響しない。
   GitHub Actions から回すときも既定のまま使える
 - 利用規約にクローリングを禁じる記述はなく `robots.txt` も存在しない

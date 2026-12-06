@@ -11,9 +11,9 @@
 ## 文脈
 
 2026-09-20 の週次実行
-([run 35536131615](https://github.com/shinyaoguri/heritage-crawler/actions/runs/35536131615))
+([run 35536131615](https://github.com/code4heritage/heritage-crawler/actions/runs/35536131615))
 が push で失敗し、その週の更新がほぼまるごと飛んだ
-([Issue #98](https://github.com/shinyaoguri/heritage-crawler/issues/98))。
+([Issue #98](https://github.com/code4heritage/heritage-crawler/issues/98))。
 
 **取得は完走している。** 1 時間かけて台帳を取り直し、差分を組み立て、26 リポジトリの
 1 番目を押し終えたあと、2 番目で GitHub が push を弾いた。

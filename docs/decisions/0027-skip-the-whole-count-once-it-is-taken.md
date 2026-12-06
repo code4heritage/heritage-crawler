@@ -10,9 +10,9 @@
 ## 文脈
 
 2026-08-24 03:00 JST の週次実行
-([run 32658628658](https://github.com/shinyaoguri/heritage-crawler/actions/runs/32658628658))
+([run 32658628658](https://github.com/code4heritage/heritage-crawler/actions/runs/32658628658))
 が `fetch-ledger` で失敗し、その週の更新がまるごと飛んだ
-([#92](https://github.com/shinyaoguri/heritage-crawler/issues/92))。
+([#92](https://github.com/code4heritage/heritage-crawler/issues/92))。
 `retry.sh 3 300` の 3 試行はこう進んでいる (時刻は UTC)。
 
 | 試行 | 時間 | 結果 |

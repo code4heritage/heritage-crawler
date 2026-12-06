@@ -81,7 +81,7 @@ private に保っていた。
 - データリポジトリの LICENSE / README 整備を Issue #9 の受け入れ条件に加える。
   データリポジトリはまだ存在しないため、書式はこの ADR を正本とする
 - 文化庁への問合せを追っていた
-  [#11](https://github.com/shinyaoguri/heritage-crawler/issues/11) は、文字情報に
+  [#11](https://github.com/code4heritage/heritage-crawler/issues/11) は、文字情報に
   ついては不要になったためクローズする。画像を扱いたくなった場合は改めて起票する
 - リポジトリの可視性を private から public へ変える判断ができるようになった。
   実際の切り替えは不可逆に近いため、内容が公開に耐える状態になった時点で行う

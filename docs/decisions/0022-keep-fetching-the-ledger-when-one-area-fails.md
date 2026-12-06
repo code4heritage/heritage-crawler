@@ -13,9 +13,9 @@
 ## 文脈
 
 2026-08-16 03:00 JST の週次実行
-([run #4](https://github.com/shinyaoguri/heritage-crawler/actions/runs/31965106509))
+([run #4](https://github.com/code4heritage/heritage-crawler/actions/runs/31965106509))
 が `fetch-ledger` で失敗し、その週の更新がまるごと飛んだ
-([#53](https://github.com/shinyaoguri/heritage-crawler/issues/53))。
+([#53](https://github.com/code4heritage/heritage-crawler/issues/53))。
 
 101 の全 51 地域と 102 の愛知県までは正常に取れていた (リクエスト間隔は 3〜5 秒で、
 上限の 1 req/s を守っている)。**102 × 三重県**の検索応答で件数表示 (`td.searchnum`)

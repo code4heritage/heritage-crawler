@@ -15,12 +15,12 @@
 世界遺産 — は手つかずだった。データベースが持つ全データを網羅したい。
 
 2026-08-23 に 15 分類すべてで CSV も詳細ページも取れることを実地で確かめた
-([#74](https://github.com/shinyaoguri/heritage-crawler/issues/74))。あわせて、
+([#74](https://github.com/code4heritage/heritage-crawler/issues/74))。あわせて、
 現行 4 分類でだけ成り立っていた 4 つの前提を外してある
-([#75](https://github.com/shinyaoguri/heritage-crawler/pull/75) /
-[#76](https://github.com/shinyaoguri/heritage-crawler/pull/76) /
-[#77](https://github.com/shinyaoguri/heritage-crawler/pull/77) /
-[#78](https://github.com/shinyaoguri/heritage-crawler/pull/78))。
+([#75](https://github.com/code4heritage/heritage-crawler/pull/75) /
+[#76](https://github.com/code4heritage/heritage-crawler/pull/76) /
+[#77](https://github.com/code4heritage/heritage-crawler/pull/77) /
+[#78](https://github.com/code4heritage/heritage-crawler/pull/78))。
 
 分け方で決めることは 3 つあった。
 

@@ -33,7 +33,7 @@ dev = [
 heritage-crawler = "heritage_crawler.cli:main"
 
 [project.urls]
-Repository = "https://github.com/shinyaoguri/heritage-crawler"
+Repository = "https://github.com/code4heritage/heritage-crawler"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/heritage_crawler"]

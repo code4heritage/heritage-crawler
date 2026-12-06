@@ -186,7 +186,7 @@ heritage-crawler render-readme    # この README の表を正本から作り直
 台帳の各行の `(分類コード, 管理対象ID)` から詳細ページの URL を組み立てて巡回し、
 生 HTML を gzip でキャッシュへ落とす (約 37,000 件 / 1 req/s で約 10 時間)。
 **URL の第 1 セグメントは分類コードで、CSV の台帳ID ではない** — 台帳ID には
-複数の分類が同居する ([#74](https://github.com/shinyaoguri/heritage-crawler/issues/74))。
+複数の分類が同居する ([#74](https://github.com/code4heritage/heritage-crawler/issues/74))。
 解析はしない — パース仕様を変えるたびに 2 万ページを取り直さずに済むよう、
 取得と解析を分けてある ([ADR 0006](docs/decisions/0006-run-initial-crawl-locally-updates-on-actions.md))。
 
@@ -459,7 +459,7 @@ GitHub App を作り、**対象のデータリポジトリすべて**に `conten
 App のトークンは実行のたびに発行され、期限切れが無い。
 
 設計判断は `docs/decisions/` の ADR に、進行状況と残る論点は
-[Issue #1](https://github.com/shinyaoguri/heritage-crawler/issues/1) に記録している。
+[Issue #1](https://github.com/code4heritage/heritage-crawler/issues/1) に記録している。
 
 ## ライセンス
 

@@ -28,7 +28,7 @@ from typing import Final, Protocol
 
 logger = logging.getLogger(__name__)
 
-DEFAULT_CONTACT: Final = "https://github.com/shinyaoguri/heritage-crawler"
+DEFAULT_CONTACT: Final = "https://github.com/code4heritage/heritage-crawler"
 DEFAULT_INTERVAL: Final = 1.0
 """リクエストの間隔 = レート上限 1 req/s。
 

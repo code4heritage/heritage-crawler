@@ -77,7 +77,7 @@ private リポジトリの ruleset (main 保護・PR 必須) と auto-merge が�
   キー `(台帳ID, 管理対象ID)` で安定ソートする点は変わらない
 - レコードの `ledger_id` と `category_name` は残す。リポジトリが分かれても
   1 行から由来の分類が読める ([0008](0008-normalize-schema-detail-page-wins.md))
-- 月次更新 ([#10](https://github.com/shinyaoguri/heritage-crawler/issues/10)) の
+- 月次更新 ([#10](https://github.com/code4heritage/heritage-crawler/issues/10)) の
   push 先は 4 リポジトリになる。差分が無いリポジトリには何もコミットしない
 - 各データリポジトリに LICENSE と README を入れる
   ([0007](0007-redistribute-text-with-attribution.md) の書式)。取得対象でない

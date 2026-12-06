@@ -72,7 +72,7 @@
 - 取得対象は棟単位 20,461 件から **約 23,700 件**になる (401 が約 3,280 件)。
   初回の取得は 1 req/s で約 1 時間の追加
 - 出力先のデータリポジトリは 4 個から **10 個**になる。月次更新
-  ([#10](https://github.com/shinyaoguri/heritage-crawler/issues/10)) の push 先も
+  ([#10](https://github.com/code4heritage/heritage-crawler/issues/10)) の push 先も
   同じだけ増える
 - 6 リポジトリの行数の合計は 401 の指定件数を**上回る** (複合指定のぶん)。
   件数を突き合わせるときは、合計ではなく `(台帳ID, 管理対象ID)` の異なり数を見る

@@ -17,7 +17,7 @@
 求めているが、`actions/create-github-app-token` には **variables を絞って要求する入力が
 無い** (`permission-*` の入力 57 個に variables 系は 1 つも無い)。書いても無視され、
 2026-08-22 の実行は「サイト用のトークンを発行」の段で落ちた
-([#94](https://github.com/shinyaoguri/heritage-crawler/issues/94))。
+([#94](https://github.com/code4heritage/heritage-crawler/issues/94))。
 
 絞りを捨てて App が持つ権限をそのまま渡すトークンにすれば動く。だがそれは
 「**App が持つ権限をそのまま配らず、行き先と用途で絞る**」という

@@ -369,7 +369,11 @@ ci.yml で拾うとタイトルを直すたびに matrix が丸ごと再走す�
   (`render-readme --check`)。`data` は追跡していないので PR の CI にはデータが
   無く、ここでしか確かめられない。ずれても**ジョブは失敗させず** Issue に残す
   (データの push は成功しているため)。最後に **heritages を起こす** — **確認日は
-  渡さない**。サイトはデータリポジトリの `status.json` から読む (ADR 0028)
+  渡さない**。サイトはデータリポジトリの `status.json` から読む (ADR 0028)。
+  **このリポジトリに 60 日コミットが無いと GitHub が schedule を止める** — 週次は
+  データリポジトリにしかコミットしないので、放っておくと止まる (2026-11 に週次と
+  freshness が止まり 1 週飛んだ)。`keepalive` ジョブが毎回 enable API で計時を戻す。
+  schedule を持つワークフローを足したらそこにも加える
 - `.github/workflows/reachability.yml` — 疎通確認。`workflow_dispatch` のみ
   (押したときしか走らない)。週次更新が使う 3 経路 (台帳の CSV・検索結果一覧・
   詳細ページ) を確かめる。既定は 126 件の 103

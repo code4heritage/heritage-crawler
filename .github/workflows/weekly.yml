@@ -439,3 +439,24 @@ jobs:
             echo '```'
           } >body.md
           ./scripts/report-issue.sh "$title" body.md
+
+  # **公開リポジトリの schedule は、リポジトリに 60 日コミットが無いと GitHub が止める**
+  # (disabled_inactivity)。週次はデータリポジトリへ push するだけでこのリポジトリには
+  # コミットしないので、実装が落ち着くと止まる — 2026-11 に最後のコミットから 60 日で
+  # 週次と freshness が止まり、11-30 の回が飛んだ。止まると失敗の Issue も立たない
+  # (走らないので) ため、外から気付けない。
+  # enable API を叩くと無活動の計時が戻る (keepalive-workflow の API 方式と同じ)。
+  # コミットを積む方式は履歴を汚すので取らない。update の成否に関わらず走らせる。
+  keepalive:
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - name: schedule を持つワークフローの無活動の計時を戻す
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for wf in weekly.yml freshness.yml; do
+            gh api -X PUT "repos/${GITHUB_REPOSITORY}/actions/workflows/${wf}/enable"
+          done

@@ -367,10 +367,7 @@ ci.yml で拾うとタイトルを直すたびに matrix が丸ごと再走す�
   **前回の台帳は artifact で持ち回り**、
   CSV 同士で突き合わせる (ADR 0020)。`audit-listing --recover` は CSV に変化が
   あった週だけ挟む — 都道府県が空の行は回収しないと網羅性が確かめられず、消えた
-  指定を落とせなくなる (ADR 0017)。**README の件数表のドリフト検査もここに置く**
-  (`render-readme --check`)。`data` は追跡していないので PR の CI にはデータが
-  無く、ここでしか確かめられない。ずれても**ジョブは失敗させず** Issue に残す
-  (データの push は成功しているため)。最後に **heritages を起こす** — **確認日は
+  指定を落とせなくなる (ADR 0017)。最後に **heritages を起こす** — **確認日は
   渡さない**。サイトはデータリポジトリの `status.json` から読む (ADR 0028)。
   **このリポジトリに 60 日コミットが無いと GitHub が schedule を止める** — 週次は
   データリポジトリにしかコミットしないので、放っておくと止まる (2026-11 に週次と
@@ -379,6 +376,15 @@ ci.yml で拾うとタイトルを直すたびに matrix が丸ごと再走す�
 - `.github/workflows/reachability.yml` — 疎通確認。`workflow_dispatch` のみ
   (押したときしか走らない)。週次更新が使う 3 経路 (台帳の CSV・検索結果一覧・
   詳細ページ) を確かめる。既定は 126 件の 103
+
+**README の件数表は `.github/workflows/readme.yml` が直す** (ADR 0032)。週次の完了で
+走り (手でも起こせる)、public なデータリポジトリを clone して `render-readme` で
+作り直す。ずれていれば `chore/readme-counts` ブランチに bot の PR を立てて
+auto-merge を掛ける。**PR は org の GitHub App のトークンで作る** — GITHUB_TOKEN の
+PR では CI が起動せず、必須チェックが揃わない。**コミットは contents API で作る** —
+main は署名付きコミット必須で、API のコミットなら GitHub が署名する。手順は
+`scripts/open-readme-pr.sh` (テストは `test-open-readme-pr.sh`)。`data` は追跡して
+いないので、PR の CI では表のずれを確かめられない — ここでしか直せない
 
 **Actions からも取れる** (2026-08-12 実測。3 経路とも通り、エラーページ 0 件)。
 ADR 0006 で未検証だった「CloudFront 配下の WAF がデータセンター IP を弾くか」は

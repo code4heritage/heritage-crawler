@@ -314,6 +314,10 @@ heritage-crawler render-readme            # 差し込み口の中身を書き直
 heritage-crawler render-readme --check    # 書き換えず、ずれていれば異常終了する
 ```
 
+**手で走らせる必要は普段は無い。** 週次のあとに `.github/workflows/readme.yml` が
+データリポジトリを clone して作り直し、ずれていれば bot の PR を立てて auto-merge を
+掛ける ([ADR 0032](docs/decisions/0032-open-a-pr-for-the-readme-counts.md))。
+
 - 書き換えるのは差し込み口 (`<!-- generated: ... -->`) の中だけ
 - **`meta.json` の申告件数と JSON Lines の行数が食い違ったら止まる。** 片方だけ
   古い状態から作ると、生成物なのに実態と合わないものができる
@@ -418,7 +422,7 @@ gh workflow run weekly.yml -f dry-run=true
   一律に「データは前回のまま」と書くと、更新済みのデータを古いものと誤認する
 - **サイトの起動で落ちてもジョブは赤くしない。** データの push は終わっており、
   配信と配布は heritages 側の保険 cron が拾う。赤にすると**取得そのものが止まった
-  週と見分けが付かなくなる**ので、README の件数表と同じく Issue に残すだけにする
+  週と見分けが付かなくなる**ので、Issue に残すだけにする
   (サイトの「最終確認」は古いままになるので、その旨も Issue に書く)
 - 台帳の取り直しには `audit-listing --recover` を挟む。**分割軸の欄が空の行は
   どの地域でも引けず**、一覧から回収しないと網羅性が確かめられない

@@ -1,0 +1,111 @@
+name: README の件数表
+
+# README の件数表は書き出したデータから生成している (Issue #37)。データは週次で
+# 動くので、**週次が終わるたびに作り直し、ずれていれば PR にして auto-merge で
+# 取り込む** (ADR 0032)。以前は週次がずれを Issue に積むだけで、10 週近く誰も
+# 直さなかった (#114)。
+#
+# **週次とは別のワークフローにしてある。** 週次は 1 時間かかり相手先へも出るが、
+# README の作り直しはデータリポジトリ (public) を clone するだけで済む。分けておけば
+# README だけを手で試せ、README の失敗が週次の成否に混ざらない。
+#
+# **PR は org の GitHub App のトークンで作る。** GITHUB_TOKEN で作った PR では
+# ワークフローが起動せず、ruleset の必須チェック (`check-ok` / `pr-policy`) が
+# 揃わないままになる。App にはこのリポジトリへの `contents: write` と
+# `pull_requests: write` が要る (secret は週次と同じ 2 つ)。
+
+on:
+  workflow_run:
+    workflows: [週次の差分更新]
+    types: [completed]
+  workflow_dispatch:
+
+# 2 本同時に走ると同じブランチを付け直し合う。後から来た方が新しいデータを見ている
+# ので、走っている方は捨ててよい。
+concurrency:
+  group: readme-counts
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  issues: write # 失敗を Issue に残す
+
+env:
+  DATA_DIR: data
+
+jobs:
+  render:
+    # 週次が失敗した回も走らせる — 一部だけ押せた回 (ADR 0029) は押せたぶんの表が
+    # 正しくなり、押す前に落ちた回はデータが前回のままなので差が出ないだけで済む。
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion != 'cancelled'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+
+      - name: 依存を導入
+        run: pip install -e .
+
+      # 出力先の一覧はコードから出す (対応表を YAML に書き写さない)。
+      # データリポジトリは public なのでトークンは要らない。
+      - name: データリポジトリを clone
+        run: |
+          set -euo pipefail
+          mkdir -p "$DATA_DIR"
+          python - >repos.txt <<'PY'
+          from heritage_crawler.catalog import TARGET_DATASETS
+
+          print("\n".join(dataset.repo for dataset in TARGET_DATASETS))
+          PY
+          while read -r repo; do
+            git clone --depth 1 --quiet \
+              "https://github.com/code4heritage/${repo}.git" "${DATA_DIR}/${repo}"
+          done <repos.txt
+          echo "clone した: $(wc -l <repos.txt) リポジトリ"
+
+      - name: 件数表を作り直す
+        run: heritage-crawler render-readme --output-dir "$DATA_DIR"
+
+      - name: PR 用のトークンを発行
+        id: token
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ secrets.DATA_PUSH_CLIENT_ID }}
+          private-key: ${{ secrets.DATA_PUSH_PRIVATE_KEY }}
+          owner: code4heritage
+          repositories: heritage-crawler
+          permission-contents: write
+          permission-pull-requests: write
+
+      - name: ずれていれば PR にして auto-merge を掛ける
+        env:
+          GH_TOKEN: ${{ steps.token.outputs.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: ./scripts/open-readme-pr.sh README.md | tee -a "$GITHUB_STEP_SUMMARY"
+
+      # 週次と同じく、誰も見ていないところで走る。直せなかったことは Issue に残す。
+      # タイトルは以前ずれを報告していたものと同じにしてある (report-issue.sh が追記に倒す)。
+      - name: 直せなかったことを Issue に残す
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          {
+            echo "README の件数表を自動で作り直せなかった (\`.github/workflows/readme.yml\`)。"
+            echo "データ側は影響を受けない。古いのはこのリポジトリの README の表だけ。"
+            echo
+            echo "PR の作成で落ちているなら、GitHub App の権限とインストール先を見る"
+            echo "(このリポジトリに \`contents: write\` と \`pull_requests: write\` が要る)。"
+            echo "直したら \`gh workflow run readme.yml\` で走らせ直せる。"
+            echo
+            echo "実行: ${RUN_URL}"
+          } >body.md
+          ./scripts/report-issue.sh "README の件数表がデータとずれている" body.md

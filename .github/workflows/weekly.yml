@@ -17,6 +17,7 @@ name: 週次の差分更新
 #
 # 必要な secret は 2 つ。code4heritage org の GitHub App で、**対象のデータ
 # リポジトリすべてに contents:write**、**heritages に actions:write** を与える。
+# README の件数表はこのあとに readme.yml が作り直す (ADR 0032)。
 #
 # - DATA_PUSH_CLIENT_ID   … App の Client ID
 # - DATA_PUSH_PRIVATE_KEY … App の秘密鍵 (PEM のまま)
@@ -263,25 +264,6 @@ jobs:
           path: cache/ledger
           retention-days: 90
 
-      # README の件数表は書き出したデータから生成している (Issue #37)。ここでしか
-      # 検証できない — data は追跡していないので、PR の CI にはデータが無い。
-      - name: README の件数表がデータとずれていないか見る
-        id: readme
-        if: inputs.dry-run != true
-        run: |
-          set -uo pipefail
-          if heritage-crawler render-readme --output-dir "$DATA_DIR" --check >expected.md; then
-            echo "drift=false" >>"$GITHUB_OUTPUT"
-          else
-            echo "drift=true" >>"$GITHUB_OUTPUT"
-          fi
-          {
-            echo '## README の件数表'
-            echo '```'
-            cat expected.md
-            echo '```'
-          } >>"$GITHUB_STEP_SUMMARY"
-
       # **押したぶんを配信させる。** 確認日はここでは渡さない — サイトは各データ
       # リポジトリの `status.json` から読む (ADR 0028)。**押すのが先、起こすのが後**
       # という順序だけが要件になる。
@@ -292,7 +274,7 @@ jobs:
       # **ここから先で落ちてもジョブは失敗させない** (Issue には残す)。データの
       # push は終わっており、配信と配布は heritages 側の保険 cron (毎週月曜
       # 08:00 JST) が拾う。赤にすると**取得そのものが止まった週と見分けが付かなく
-      # なる** — README の件数表のドリフトと同じ扱いにしてある。
+      # なる**。
       - name: サイト用のトークンを発行
         id: site-token
         if: inputs.dry-run != true
@@ -355,35 +337,6 @@ jobs:
             echo "実行: ${RUN_URL}"
           } >site-body.md
           ./scripts/report-issue.sh "heritages を起こせなかった" site-body.md
-
-      # ずれても**ジョブは失敗させず** Issue に残す (データの push は成功している)。
-      - name: 件数表のずれを Issue に残す
-        if: steps.readme.outputs.drift == 'true'
-        env:
-          GH_TOKEN: ${{ github.token }}
-          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-        run: |
-          set -euo pipefail
-          title="README の件数表がデータとずれている"
-          {
-            echo "週次の差分更新でデータが変わり、README の件数表が古くなった。"
-            echo "データ側は更新済みで、ずれているのはこのリポジトリの README だけ。"
-            echo
-            echo "手元で作り直して PR を出す (データリポジトリを並べた親を指す):"
-            echo
-            echo '```'
-            echo "heritage-crawler render-readme"
-            echo '```'
-            echo
-            echo "あるべき表:"
-            echo
-            echo '````markdown'
-            cat expected.md
-            echo '````'
-            echo
-            echo "実行: ${RUN_URL}"
-          } >body.md
-          ./scripts/report-issue.sh "$title" body.md
 
       # 週次は誰も見ていないところで走る。失敗を Issue に残さないと、
       # データが何週も止まっていることに気付けない (freshness.yml と同じ形)。

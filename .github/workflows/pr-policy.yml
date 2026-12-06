@@ -35,6 +35,7 @@ jobs:
           ./scripts/test-retry.sh
           ./scripts/test-report-issue.sh
           ./scripts/test-push-data-repos.sh
+          ./scripts/test-open-readme-pr.sh
 
       - name: PR タイトルの Conventional Commits lint
         run: ./scripts/check-pr-title.sh

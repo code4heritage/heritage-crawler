@@ -85,6 +85,7 @@ flowchart TD
 | | crawler | **2 段目**。新規・値が変わったぶん・不具合の再確認 ([ADR 0030](decisions/0030-record-source-side-defects.md))・その週の 1/52 の巡回だけ詳細ページを取り直す。落とす候補は詳細ページで実在を確かめる ([ADR 0021](decisions/0021-record-removals-with-evidence.md)) |
 | | crawler | 行を組み立て、**確認日 (`status.json`) と変わったぶん**を commit して push ([ADR 0023](decisions/0023-stamp-every-check-into-the-data-repositories.md))。中身が動かなかったリポジトリは「確認 (差分なし)」のコミットが 1 つ立つ |
 | | crawler | heritages の `deliver.yml` を起こす。**確認日は渡さない** — サイトが `status.json` から読む ([ADR 0028](decisions/0028-read-the-checked-date-from-the-data.md)) |
+| | crawler | 週次が終わると `readme.yml` が走り、README の件数表を作り直す。ずれていれば bot の PR を立てて auto-merge を掛ける ([ADR 0032](decisions/0032-open-a-pr-for-the-readme-counts.md)) |
 | 月 03:20 頃 | heritages | 起こされて `deliver.yml` が走る。各データリポジトリを clone し、**配ってよいデータか確かめる**。通ったら配信と配布へ |
 | | heritages | サイトを組み立てて Pages へ。前回の配布物と比べて変更履歴を書き、**行が動いた回だけ**リリースを立てる |
 | 月 08:00 | heritages | **保険の cron。**起こされなかった週 (クローラーが転んだ・dispatch が届かなかった) はここで拾う |
@@ -138,7 +139,6 @@ flowchart TD
 |---|---|
 | 台帳を取り切れたか | 終了コード 1 で `retry.sh` が繰り返す。それでも駄目なら**押さずに終わる** (データリポジトリは前回のまま)。確認日も進まないので、**止まっていることがデータリポジトリ側から見える** ([ADR 0023](decisions/0023-stamp-every-check-into-the-data-repositories.md)) |
 | 26 リポジトリへ押せたか | **1 つ押せなくても残りは押す** ([ADR 0029](decisions/0029-keep-pushing-when-one-repository-fails.md))。一時的に弾かれただけなら 3 回まで粘り、それでも駄目なら記録して次へ進む。1 つでも押せなければジョブは赤くなるが、**押せたぶんは押せたまま**。押せなかったリポジトリは確認日が古いまま残り、翌週の実行が同じ内容を押し直す |
-| README の件数表がデータとずれていないか | **ジョブは失敗させず** Issue に残す (データの push は成功しているため)。`data` は追跡外なので、この検査はここでしかできない |
 | サイトと配布物を起こせたか | **ジョブは失敗させず** Issue に残す。データの push は終わっており、配信は heritages の保険 cron が拾う (ただし確認日は渡らないので、サイトの「最終確認」は古いまま) |
 | ジョブ全体 | 失敗したら Issue が立つ (同じ Issue が open なら追記)。本文は**全部押した / 一部だけ押せた / 押す前に落ちた**の 3 通りに書き分ける — データが更新済みかどうかが変わる |
 
@@ -169,6 +169,7 @@ Pages は最後に成功したデプロイを配り続けるので、壊れた�
 | `.github/workflows/ci.yml` | PR と push | ruff / mypy / pytest (doctest 込み)。Python 3.12・3.13・3.14 |
 | `.github/workflows/pr-policy.yml` | PR (タイトルの編集でも) | PR タイトル / `scripts/check-freshness.sh` / 判定スクリプト自体のテスト |
 | `.github/workflows/freshness.yml` | 月次 | ドキュメントの参照ドリフト (Issue の状態はコミット無しに変わる) |
+| `.github/workflows/readme.yml` | 週次のあと・手で押したとき | README の件数表を作り直し、ずれていれば PR にする ([ADR 0032](decisions/0032-open-a-pr-for-the-readme-counts.md))。直せなければ Issue に残す |
 | `.github/workflows/reachability.yml` | 手で押したときだけ | 週次が使う 3 経路の疎通 (**唯一データベースへ出る検査**) |
 
 ## データが変わらない週に起きること
